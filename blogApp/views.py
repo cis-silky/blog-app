@@ -7,8 +7,9 @@ from rest_framework import viewsets
 from blogApp import serializers
 from rest_framework import permissions
 from blogApp.permissions import IsOwnerOrReadOnly
-from blogApp.tasks import send_welcome_email
+from blogApp.tasks import send_welcome_email, mailer, uploader
 from blogApp.signals import post_created_signal
+from django.http import HttpResponse
 
 User = get_user_model()
 
@@ -57,3 +58,11 @@ class UserProfileView(generics.ListAPIView):
 
     def get_queryset(self):
         return UserProfile.objects.filter(user=self.request.user)
+
+def mail_queue_view(request):
+    mailer.delay()
+    return HttpResponse("[MAIL QUEUE] Sending emails")
+
+def upload_queue_view(request):
+    uploader.delay()
+    return HttpResponse("[UPLOAD QUEUE] Uploading files")

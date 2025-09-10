@@ -1,5 +1,6 @@
 from celery import shared_task
 from django.core.mail import send_mail
+import time
 
 
 # @shared_task is a decorator that turns the function into a Celery task
@@ -13,3 +14,18 @@ def send_welcome_email(user_email):
 @shared_task
 def print_hello():
     print("Hello from Celery Beat!")
+
+
+@shared_task
+def mailer():
+    print(">>> Sending mails...")
+    for i in range(1, 5):
+        time.sleep(3)
+        print(f">>> Mail-{i} sent")
+
+@shared_task
+def uploader():
+    print(">>> Uploading started...")
+    for i in range(1, 6):
+        time.sleep(2)
+        print(f">>> File-{i} uploaded")

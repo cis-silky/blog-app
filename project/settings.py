@@ -44,7 +44,7 @@ INSTALLED_APPS = [
     "django_celery_beat",
 ]
 
-CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
+CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -142,4 +142,16 @@ SIMPLE_JWT = {
     "SLIDING_TOKEN_LIFETIME_LATE_USER": timedelta(days=30),
 }
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+CELERY_BROKER_URL = "redis://localhost:6379"
+CELERY_TASK_ROUTES = {
+    "blogApp.tasks.mailer": {"queue": "mail-queue"},
+    "blogApp.tasks.uploader": {"queue": "upload-queue"},
+}
+
+"""
+blogApp.tasks.mailer → the full dotted path of your task function.
+blogApp → app name
+tasks → file where your tasks live (tasks.py)
+mailer → function name (decorated with @shared_task)
+"""
