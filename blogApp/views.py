@@ -59,9 +59,11 @@ class UserProfileView(generics.ListAPIView):
     def get_queryset(self):
         return UserProfile.objects.filter(user=self.request.user)
 
+
 def mail_queue_view(request):
     mailer.delay()
     return HttpResponse("[MAIL QUEUE] Sending emails")
+
 
 def upload_queue_view(request):
     uploader.delay()
