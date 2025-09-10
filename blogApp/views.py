@@ -8,6 +8,7 @@ from blogApp import serializers
 from rest_framework import permissions
 from blogApp.permissions import IsOwnerOrReadOnly
 from blogApp.tasks import send_welcome_email
+from blogApp.signals import post_created_signal
 
 User = get_user_model()
 
@@ -29,7 +30,10 @@ class PostList(generics.ListCreateAPIView):
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
     def perform_create(self, serializer):
-        serializer.save(owner=self.request.user)
+        post = serializer.save(owner=self.request.user)
+        post_created_signal.send(
+            sender=self.__class__, user=self.request.user, post=post
+        )
 
 
 class PostDetail(generics.RetrieveUpdateDestroyAPIView):
